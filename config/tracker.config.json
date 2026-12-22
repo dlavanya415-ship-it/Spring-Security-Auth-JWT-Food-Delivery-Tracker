@@ -1,0 +1,12 @@
+{
+  "datasetSize": 40000,
+  "defaultPageSize": 25,
+  "maxPageSize": 100,
+  "maxQueryLength": 80,
+  "timingBudgetsMs": {
+    "seed": 2500,
+    "filter": 150,
+    "page": 50
+  },
+  "randomSeed": 20260401
+}

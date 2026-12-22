@@ -1,0 +1,6 @@
+{
+  "name": "Food Delivery Tracker — JUnit 5 & Mockito",
+  "description": "Level 20 Java 21 / Spring Boot / Maven / JUnit 5 & Mockito project with 40,000-record benchmarking, input validation, CI workflow, and interactive test workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

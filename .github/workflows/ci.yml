@@ -1,0 +1,41 @@
+name: Food Delivery Tracker CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    name: Java 21 JUnit 5 & Mockito Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Run JUnit 5 & Mockito test suite (40,000-record budgets)
+        run: mvn -B test -Dtracker.config.path=config/tracker.config.json
+
+      - name: Package Spring Boot JAR
+        run: mvn -B package -DskipTests
+
+      - name: Upload Surefire test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          retention-days: 14
